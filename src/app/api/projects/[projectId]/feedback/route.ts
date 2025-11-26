@@ -170,7 +170,7 @@ export async function POST(
     `;
 
     // Determine "from" email - use configured email or default
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'Project Feedback <onboarding@resend.dev>';
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'Project Feedback';
 
     console.log('Attempting to send email...');
     console.log('From:', fromEmail);
