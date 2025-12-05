@@ -62,12 +62,12 @@ const Customizer: FC = () => {
   const thColors: colors[] = [
     {
       id: 1,
-      bgColor: "#0085db",
+      bgColor: "#DE2910",
       disp: "BLUE_THEME",
     },
     {
       id: 2,
-      bgColor: "#0074BA",
+      bgColor: "#009639",
       disp: "AQUA_THEME",
     },
     {
@@ -77,12 +77,12 @@ const Customizer: FC = () => {
     },
     {
       id: 4,
-      bgColor: "#0A7EA4",
+      bgColor: "#111c2d",
       disp: "GREEN_THEME",
     },
     {
       id: 5,
-      bgColor: "#01C0C8",
+      bgColor: "#B81F0A",
       disp: "CYAN_THEME",
     },
     {

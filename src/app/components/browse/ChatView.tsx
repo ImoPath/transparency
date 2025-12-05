@@ -14,28 +14,35 @@ import {
 } from '@mui/material';
 import { IconSend, IconRobot, IconUser } from '@tabler/icons-react';
 import { Project } from '@/app/types/project';
+import Link from 'next/link';
+import { Button } from '@mui/material';
 
 interface Message {
   role: 'user' | 'assistant';
   content: string;
   timestamp?: Date;
+  projectLinks?: Array<{ projectId: string; projectName: string }>;
 }
 
 interface ChatViewProps {
   projects: Project[];
+  initialPrompt?: string;
 }
 
-const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
+const ChatView: React.FC<ChatViewProps> = ({ projects, initialPrompt }) => {
   const theme = useTheme();
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: `Hello! I'm your AI assistant. I can help you answer questions about ${projects.length} government projects. You can ask me about project details, statistics, sectors, locations, budgets, or any other information about these projects. What would you like to know?`,
+      content: `Hello! I'm your AI assistant specialized in answering questions about ${projects.length} government projects in Kenya. I can help you explore project details, statistics, sectors, locations, budgets, progress, and any other information about these projects. 
+
+Please note: I'm designed exclusively to help with project-related questions. What would you like to know about the projects?`,
       timestamp: new Date(),
     },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [hasSentInitialPrompt, setHasSentInitialPrompt] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
@@ -47,27 +54,32 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSend = async () => {
-    if (!input.trim() || isLoading) return;
+  const handleSend = async (customInput?: string) => {
+    const messageContent = customInput || input.trim();
+    if (!messageContent || isLoading) return;
 
     const userMessage: Message = {
       role: 'user',
-      content: input.trim(),
+      content: messageContent,
       timestamp: new Date(),
     };
 
     setMessages((prev) => [...prev, userMessage]);
-    setInput('');
+    if (!customInput) {
+      setInput('');
+    }
     setIsLoading(true);
 
     try {
+      // Include the new user message in the API call
+      const messagesToSend = [...messages, userMessage];
       const response = await fetch('/api/projects/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          messages: messages.map((m) => ({
+          messages: messagesToSend.map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -82,6 +94,7 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
           role: 'assistant',
           content: data.data.content,
           timestamp: new Date(),
+          projectLinks: data.data.projectLinks || [],
         };
         setMessages((prev) => [...prev, assistantMessage]);
       } else {
@@ -99,6 +112,18 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
     }
   };
 
+  // Auto-send initial prompt if provided
+  useEffect(() => {
+    if (initialPrompt && !hasSentInitialPrompt && messages.length === 1) {
+      setHasSentInitialPrompt(true);
+      // Small delay to ensure component is mounted
+      setTimeout(() => {
+        handleSend(initialPrompt);
+      }, 500);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPrompt, hasSentInitialPrompt, messages.length]);
+
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -112,26 +137,17 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        p: 2,
+        p: { xs: 1, sm: 2 },
       }}
     >
-      <Typography variant="h5" fontWeight={600} mb={2}>
-        AI Assistant - Project Chat
-      </Typography>
-      <Typography variant="body2" color="text.secondary" mb={2}>
-        Ask questions about {projects.length} filtered project{projects.length !== 1 ? 's' : ''}
-      </Typography>
-
       {/* Messages Container */}
-      <Paper
+      <Box
         ref={chatContainerRef}
-        elevation={1}
         sx={{
           flex: 1,
           overflowY: 'auto',
-          p: 2,
-          mb: 2,
-          backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[900] : theme.palette.grey[50],
+          p: { xs: 1, sm: 2 },
+          mb: 1,
           display: 'flex',
           flexDirection: 'column',
           gap: 2,
@@ -176,9 +192,41 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
                 borderRadius: 2,
               }}
             >
-              <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
+              <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
                 {message.content}
               </Typography>
+              {message.projectLinks && message.projectLinks.length > 0 && (
+                <Stack spacing={1.5} sx={{ mt: 2.5 }}>
+                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                    Explore Projects:
+                  </Typography>
+                  {message.projectLinks.map((link, idx) => (
+                    <Link
+                      key={idx}
+                      href={`/browse/${link.projectId}`}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        fullWidth
+                        sx={{
+                          textTransform: 'none',
+                          borderColor: theme.palette.primary.main,
+                          color: theme.palette.primary.main,
+                          justifyContent: 'flex-start',
+                          '&:hover': {
+                            borderColor: theme.palette.primary.dark,
+                            backgroundColor: theme.palette.primary.light + '20',
+                          },
+                        }}
+                      >
+                        {link.projectName}
+                      </Button>
+                    </Link>
+                  ))}
+                </Stack>
+              )}
               {message.timestamp && (
                 <Typography
                   variant="caption"
@@ -232,23 +280,26 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
           </Stack>
         )}
         <div ref={messagesEndRef} />
-      </Paper>
+      </Box>
 
       {/* Input Container */}
       <Paper
-        elevation={2}
+        elevation={3}
         sx={{
-          p: 1,
+          p: 1.5,
           display: 'flex',
           gap: 1,
           alignItems: 'flex-end',
+          borderRadius: 2,
+          mx: { xs: 1, sm: 2 },
+          mb: { xs: 1, sm: 2 },
         }}
       >
         <TextField
           fullWidth
           multiline
           maxRows={4}
-          placeholder="Ask a question about the projects..."
+          placeholder="Ask a question about the government projects..."
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyPress={handleKeyPress}
@@ -263,7 +314,7 @@ const ChatView: React.FC<ChatViewProps> = ({ projects }) => {
         />
         <IconButton
           color="primary"
-          onClick={handleSend}
+          onClick={() => handleSend()}
           disabled={!input.trim() || isLoading}
           sx={{
             mb: 0.5,

@@ -19,9 +19,9 @@ title: 'PieChartWithCustomizedLabel ',
 ]; 
 
 const data = [
-    { label: 'Group A', value: 400, color: '#5D87FF' },
-    { label: 'Group B', value: 300, color: '#0074BA' },
-    { label: 'Group C', value: 300, color: '#01C0C8' },
+    { label: 'Group A', value: 400, color: '#DE2910' },
+    { label: 'Group B', value: 300, color: '#009639' },
+    { label: 'Group C', value: 300, color: '#B81F0A' },
     { label: 'Group D', value: 200, color: '#CCDA4E' },
 ];
 

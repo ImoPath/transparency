@@ -6,22 +6,22 @@ import { PieChart } from "@mui/x-charts/PieChart";
 
 function TwoLevelPieChart() {
   const data1 = [
-    { label: "Group A", value: 400, color: "#5D87FF" },
-    { label: "Group B", value: 300, color: "#0074BA" },
+    { label: "Group A", value: 400, color: "#DE2910" },
+    { label: "Group B", value: 300, color: "#009639" },
     { label: "Group C", value: 300, color: "#763EBD" },
-    { label: "Group D", value: 200, color: "#0A7EA4" },
+    { label: "Group D", value: 200, color: "#111c2d" },
   ];
   const data2 = [
-    { label: "A1", value: 100, color: "#01C0C8" },
+    { label: "A1", value: 100, color: "#B81F0A" },
     { label: "A2", value: 300, color: "#FA896B" },
-    { label: "B1", value: 100, color: "#01C0C8" },
-    { label: "B2", value: 80, color: "#0074BA" },
-    { label: "B3", value: 40, color: "#49BEFF" },
+    { label: "B1", value: 100, color: "#B81F0A" },
+    { label: "B2", value: 80, color: "#009639" },
+    { label: "B3", value: 40, color: "#DE2910" },
     { label: "B4", value: 30, color: "#47D7BC" },
     { label: "B5", value: 50, color: "#FFCD56" },
     { label: "C1", value: 100, color: "#95CFD5" },
     { label: "C2", value: 200, color: "#CCDA4E" },
-    { label: "D1", value: 150, color: "#0A7EA4" },
+    { label: "D1", value: 150, color: "#111c2d" },
     { label: "D2", value: 50, color: "#FB9678" },
   ];
 

@@ -20,7 +20,7 @@ title: 'PieChartWithPaddingAngleChart ',
 
 
 const data = [
-    { label: 'Group A', value: 400, color: "#5D87FF" },
+    { label: 'Group A', value: 400, color: "#DE2910" },
     { label: 'Group B', value: 300, color: "#FA896B" },
     { label: 'Group C', value: 300, color: "#FFCD56" },
     { label: 'Group D', value: 200, color: "#95CFD5" },

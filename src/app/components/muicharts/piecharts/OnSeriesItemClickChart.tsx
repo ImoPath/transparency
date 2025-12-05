@@ -9,8 +9,8 @@ import ParentCard from '../../shared/ParentCard';
 
 const items = [
     { value: 10, label: 'Series A ( no Id )', color: '#CCDA4E' },
-    { id: 'id_B', value: 15, label: 'Series B', color: '#0074BA' },
-    { id: 'id_C', value: 20, label: 'Series C', color: '#01C0C8' },
+    { id: 'id_B', value: 15, label: 'Series B', color: '#009639' },
+    { id: 'id_C', value: 20, label: 'Series C', color: '#B81F0A' },
 ];
 
 const formatObject = (obj: null) => {

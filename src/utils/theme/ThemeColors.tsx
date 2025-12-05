@@ -3,14 +3,14 @@ const ThemeColors = [
     name: 'BLUE_THEME',
     palette: {
       primary: {
-        main: '#0074BA',
-        light: '#EFF9FF',
-        dark: '#006DAF',
+        main: '#DE2910',
+        light: '#ffe5e3',
+        dark: '#B81F0A',
       },
       secondary: {
-        main: '#47D7BC',
-        light: '#EDFBF7',
-        dark: '#39C7AD',
+        main: '#009639',
+        light: '#e5f5ec',
+        dark: '#007A2E',
       },
     },
   },
@@ -18,14 +18,14 @@ const ThemeColors = [
     name: 'GREEN_THEME',
     palette: {
       primary: {
-        main: '#0A7EA4',
-        light: '#F4F9FB',
-        dark: '#06769A',
+        main: '#111c2d',
+        light: '#2A3547',
+        dark: '#000000',
       },
       secondary: {
-        main: '#CCDA4E',
-        light: '#FAFBEF',
-        dark: '#C3D046',
+        main: '#009639',
+        light: '#e5f5ec',
+        dark: '#007A2E',
       },
       background: {
         default: '#f8fffc',
@@ -58,9 +58,9 @@ const ThemeColors = [
         dark: '#F48162',
       },
       secondary: {
-        main: '#0074BA',
-        light: '#EFF9FF',
-        dark: '#006FB1',
+        main: '#009639',
+        light: '#e5f5ec',
+        dark: '#007A2E',
       },
     },
   },
@@ -68,14 +68,14 @@ const ThemeColors = [
     name: 'CYAN_THEME',
     palette: {
       primary: {
-        main: '#01C0C8',
-        light: '#EBF9FA',
-        dark: '#00B9C0',
+        main: '#B81F0A',
+        light: '#ffe5e3',
+        dark: '#8B1500',
       },
       secondary: {
-        main: '#FB9678',
-        light: '#FFF5F2',
-        dark: '#F48B6C',
+        main: '#009639',
+        light: '#e5f5ec',
+        dark: '#007A2E',
       },
     },
   },

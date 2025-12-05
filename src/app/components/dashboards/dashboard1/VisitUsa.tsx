@@ -18,7 +18,7 @@ const VisitUsa: React.FC = () => {
   const theme = useTheme();
   
   const markers: MarkerData[] = [
-    { markerOffset: -20, color:"#46caeb", name: "Chicago", coordinates: [-87.6298, 41.8781] },
+    { markerOffset: -20, color:"#009639", name: "Chicago", coordinates: [-87.6298, 41.8781] },
     { markerOffset: -20, color: theme.palette.primary.main, name: "Boston", coordinates: [-71.0589, 42.3601] },
     { markerOffset: -20, color:"#fb977d", name: "Tulsa", coordinates: [-95.9928, 36.154] },
     { markerOffset: -20, color:"#f8c076", name: "Baltimore", coordinates: [-76.6122, 39.2904] },

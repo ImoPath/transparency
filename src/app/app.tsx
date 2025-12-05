@@ -5,21 +5,18 @@ import CssBaseline from "@mui/material/CssBaseline";
 import RTL from "@/app/(DashboardLayout)/layout/shared/customizer/RTL";
 import { ThemeSettings } from "@/utils/theme/Theme";
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
-import { CustomizerContext } from '@/app/context/customizerContext';
 import "@/utils/i18n";
 
 
 
 const MyApp = ({ children }: { children: React.ReactNode }) => {
     const theme = ThemeSettings();
-    const { activeDir } = useContext(CustomizerContext);
-
 
     return (
         <>
             <AppRouterCacheProvider options={{ enableCssLayer: true }}>
                 <ThemeProvider theme={theme}>
-                    <RTL direction={activeDir}>
+                    <RTL direction="ltr">
                         <CssBaseline />
                         {children}
                     </RTL>

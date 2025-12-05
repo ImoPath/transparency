@@ -22,9 +22,9 @@ title: 'PieChartWithCenterLabelChart ',
 
 
 const data = [
-  { value: 5, label: 'A', color: '#5D87FF' },
-  { value: 10, label: 'B', color: '#0074BA' },
-  { value: 15, label: 'C', color: '#01C0C8' },
+  { value: 5, label: 'A', color: '#DE2910' },
+  { value: 10, label: 'B', color: '#009639' },
+  { value: 15, label: 'C', color: '#B81F0A' },
   { value: 20, label: 'D', color: '#CCDA4E' },
 ];
 
