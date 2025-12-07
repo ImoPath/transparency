@@ -12,51 +12,51 @@ import { styled } from "@mui/material/styles";
 import { IconSearch, IconArrowRight, IconEye } from "@tabler/icons-react";
 import Chip from "@mui/material/Chip";
 
+const HeroBox = styled(Box)(({ theme }) => ({
+  position: "relative",
+  minHeight: "calc(100vh - 80px)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  background: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('/images/backgrounds/skyline.jpg')`,
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+  [theme.breakpoints.down("md")]: {
+    minHeight: "calc(100vh - 60px)",
+    padding: theme.spacing(4, 0),
+  },
+}));
+
+const SearchBox = styled(Box)(({ theme }) => ({
+  width: "100%",
+  maxWidth: "800px",
+  margin: "0 auto",
+}));
+
+const SearchInput = styled(TextField)(({ theme }) => ({
+  "& .MuiOutlinedInput-root": {
+    backgroundColor: theme.palette.background.paper,
+    borderRadius: "12px",
+    fontSize: "18px",
+    padding: "4px 8px",
+    "& fieldset": {
+      borderColor: theme.palette.divider,
+    },
+    "&:hover fieldset": {
+      borderColor: theme.palette.primary.main,
+    },
+    "&.Mui-focused fieldset": {
+      borderColor: theme.palette.primary.main,
+      borderWidth: "2px",
+    },
+  },
+}));
+
 const HeroSection = () => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
-
-  const HeroBox = styled(Box)(({ theme }) => ({
-    position: "relative",
-    minHeight: "calc(100vh - 80px)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    background: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
-                  url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80')`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-    [theme.breakpoints.down("md")]: {
-      minHeight: "calc(100vh - 60px)",
-      padding: theme.spacing(4, 0),
-    },
-  }));
-
-  const SearchBox = styled(Box)(({ theme }) => ({
-    width: "100%",
-    maxWidth: "800px",
-    margin: "0 auto",
-  }));
-
-  const SearchInput = styled(TextField)(({ theme }) => ({
-    "& .MuiOutlinedInput-root": {
-      backgroundColor: theme.palette.background.paper,
-      borderRadius: "12px",
-      fontSize: "18px",
-      padding: "4px 8px",
-      "& fieldset": {
-        borderColor: theme.palette.divider,
-      },
-      "&:hover fieldset": {
-        borderColor: theme.palette.primary.main,
-      },
-      "&.Mui-focused fieldset": {
-        borderColor: theme.palette.primary.main,
-        borderWidth: "2px",
-      },
-    },
-  }));
 
   const handleSearch = () => {
     if (searchQuery.trim()) {
@@ -123,7 +123,7 @@ const HeroSection = () => {
             <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
               <SearchInput
                 fullWidth
-                placeholder="Ask something like: How much was spent on the road project in Kisumu?"
+                placeholder="Ask about any government project..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyPress={handleKeyPress}

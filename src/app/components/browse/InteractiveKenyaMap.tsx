@@ -134,13 +134,13 @@ const InteractiveKenyaMap: React.FC<InteractiveKenyaMapProps> = ({
       case 'On Track':
       case 'Delayed':
       case 'At Risk':
-        return theme.palette.warning.main;
+        return theme.palette.success.main; // Ongoing = green
       case 'Completed':
-        return theme.palette.success.main;
+        return theme.palette.info.main; // Complete = blue
       case 'Not Started':
-        return theme.palette.info.main;
+        return theme.palette.warning.main; // Stalled = yellow (treating Not Started as stalled)
       default:
-        return theme.palette.grey[500];
+        return theme.palette.grey[500]; // Dropped = gray
     }
   };
 
@@ -352,6 +352,24 @@ const InteractiveKenyaMap: React.FC<InteractiveKenyaMapProps> = ({
         }}
       />
 
+      {/* Instructions */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 16,
+          left: 16,
+          backgroundColor: theme.palette.background.paper,
+          p: 1.5,
+          borderRadius: '12px',
+          boxShadow: theme.shadows[3],
+          zIndex: 10,
+        }}
+      >
+        <Typography variant="caption" fontWeight={600} color="text.secondary">
+          Click county to filter
+        </Typography>
+      </Box>
+
       {/* Legend */}
       <Box
         sx={{
@@ -360,7 +378,7 @@ const InteractiveKenyaMap: React.FC<InteractiveKenyaMapProps> = ({
           right: 16,
           backgroundColor: theme.palette.background.paper,
           p: 2,
-          borderRadius: 2,
+          borderRadius: '12px',
           boxShadow: theme.shadows[3],
         }}
       >
@@ -374,7 +392,7 @@ const InteractiveKenyaMap: React.FC<InteractiveKenyaMapProps> = ({
                 width: 12,
                 height: 12,
                 borderRadius: '50%',
-                backgroundColor: theme.palette.warning.main,
+                backgroundColor: theme.palette.success.main,
               }}
             />
             <Typography variant="caption">Ongoing</Typography>
@@ -385,10 +403,10 @@ const InteractiveKenyaMap: React.FC<InteractiveKenyaMapProps> = ({
                 width: 12,
                 height: 12,
                 borderRadius: '50%',
-                backgroundColor: theme.palette.success.main,
+                backgroundColor: theme.palette.info.main,
               }}
             />
-            <Typography variant="caption">Completed</Typography>
+            <Typography variant="caption">Complete</Typography>
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <Box
@@ -396,10 +414,21 @@ const InteractiveKenyaMap: React.FC<InteractiveKenyaMapProps> = ({
                 width: 12,
                 height: 12,
                 borderRadius: '50%',
-                backgroundColor: theme.palette.info.main,
+                backgroundColor: theme.palette.warning.main,
               }}
             />
-            <Typography variant="caption">Not Started</Typography>
+            <Typography variant="caption">Stalled</Typography>
+          </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Box
+              sx={{
+                width: 12,
+                height: 12,
+                borderRadius: '50%',
+                backgroundColor: theme.palette.grey[500],
+              }}
+            />
+            <Typography variant="caption">Dropped</Typography>
           </Box>
         </Box>
       </Box>

@@ -12,7 +12,8 @@ import {
   useTheme,
   Avatar,
 } from '@mui/material';
-import { IconSend, IconRobot, IconUser } from '@tabler/icons-react';
+import { IconSend, IconUser } from '@tabler/icons-react';
+import Image from 'next/image';
 import { Project } from '@/app/types/project';
 import Link from 'next/link';
 import { Button } from '@mui/material';
@@ -21,7 +22,11 @@ interface Message {
   role: 'user' | 'assistant';
   content: string;
   timestamp?: Date;
-  projectLinks?: Array<{ projectId: string; projectName: string }>;
+  projectLinks?: Array<{ 
+    projectId: string; 
+    projectName: string; 
+    dataSources?: Array<{ type: string; retrieved_from: string; verification_status: string; last_synced: string; links?: string[] }> 
+  }>;
 }
 
 interface ChatViewProps {
@@ -166,12 +171,18 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
             {message.role === 'assistant' && (
               <Avatar
                 sx={{
-                  bgcolor: theme.palette.primary.main,
+                  bgcolor: '#000',
                   width: 32,
                   height: 32,
                 }}
               >
-                <IconRobot size={20} />
+                <Image
+                  src="/images/logos/coatofarms.jpg"
+                  alt="Coat of Arms"
+                  width={24}
+                  height={24}
+                  style={{ objectFit: 'contain' }}
+                />
               </Avatar>
             )}
             <Paper
@@ -181,7 +192,7 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
                 maxWidth: '70%',
                 backgroundColor:
                   message.role === 'user'
-                    ? theme.palette.primary.main
+                    ? theme.palette.success.main
                     : theme.palette.mode === 'dark'
                     ? theme.palette.grey[800]
                     : theme.palette.background.paper,
@@ -189,7 +200,7 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
                   message.role === 'user'
                     ? 'white'
                     : theme.palette.text.primary,
-                borderRadius: 2,
+                borderRadius: '12px',
               }}
             >
               <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
@@ -201,29 +212,98 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
                     Explore Projects:
                   </Typography>
                   {message.projectLinks.map((link, idx) => (
-                    <Link
-                      key={idx}
-                      href={`/browse/${link.projectId}`}
-                      style={{ textDecoration: 'none' }}
-                    >
-                      <Button
-                        variant="outlined"
-                        size="small"
-                        fullWidth
-                        sx={{
-                          textTransform: 'none',
-                          borderColor: theme.palette.primary.main,
-                          color: theme.palette.primary.main,
-                          justifyContent: 'flex-start',
-                          '&:hover': {
-                            borderColor: theme.palette.primary.dark,
-                            backgroundColor: theme.palette.primary.light + '20',
-                          },
-                        }}
+                    <Box key={idx}>
+                      <Link
+                        href={`/browse/${link.projectId}`}
+                        style={{ textDecoration: 'none' }}
                       >
-                        {link.projectName}
-                      </Button>
-                    </Link>
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          fullWidth
+                          sx={{
+                            textTransform: 'none',
+                            borderColor: theme.palette.primary.main,
+                            color: theme.palette.primary.main,
+                            justifyContent: 'flex-start',
+                            '&:hover': {
+                              borderColor: theme.palette.primary.dark,
+                              backgroundColor: theme.palette.primary.light + '20',
+                            },
+                          }}
+                        >
+                          {link.projectName}
+                        </Button>
+                      </Link>
+                      {link.dataSources && link.dataSources.length > 0 && (
+                        <Stack spacing={0.5} sx={{ mt: 1, ml: 1 }}>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.7rem', fontWeight: 500 }}>
+                            Data Sources:
+                          </Typography>
+                          {link.dataSources.map((source, sourceIdx) => (
+                            <Box key={sourceIdx}>
+                              <Typography
+                                variant="caption"
+                                sx={{
+                                  fontSize: '0.65rem',
+                                  color: theme.palette.text.secondary,
+                                  display: 'block',
+                                }}
+                              >
+                                • {source.type}
+                              </Typography>
+                              {source.retrieved_from && (
+                                <Box
+                                  component="a"
+                                  href={source.retrieved_from}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  sx={{
+                                    display: 'block',
+                                    mt: 0.25,
+                                    ml: 1.5,
+                                    fontSize: '0.65rem',
+                                    color: theme.palette.primary.main,
+                                    textDecoration: 'none',
+                                    wordBreak: 'break-all',
+                                    '&:hover': {
+                                      textDecoration: 'underline',
+                                    },
+                                  }}
+                                >
+                                  {source.retrieved_from}
+                                </Box>
+                              )}
+                              {source.links && source.links.length > 0 && (
+                                <Stack spacing={0.25} sx={{ mt: 0.5, ml: 1.5 }}>
+                                  {source.links.map((linkUrl, linkIdx) => (
+                                    <Box
+                                      key={linkIdx}
+                                      component="a"
+                                      href={linkUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      sx={{
+                                        display: 'block',
+                                        fontSize: '0.65rem',
+                                        color: theme.palette.primary.main,
+                                        textDecoration: 'none',
+                                        wordBreak: 'break-all',
+                                        '&:hover': {
+                                          textDecoration: 'underline',
+                                        },
+                                      }}
+                                    >
+                                      {linkUrl}
+                                    </Box>
+                                  ))}
+                                </Stack>
+                              )}
+                            </Box>
+                          ))}
+                        </Stack>
+                      )}
+                    </Box>
                   ))}
                 </Stack>
               )}
@@ -257,12 +337,18 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
           <Stack direction="row" spacing={2} alignItems="flex-start">
             <Avatar
               sx={{
-                bgcolor: theme.palette.primary.main,
+                bgcolor: '#000',
                 width: 32,
                 height: 32,
               }}
             >
-              <IconRobot size={20} />
+              <Image
+                src="/images/logos/coatofarms.jpg"
+                alt="Coat of Arms"
+                width={24}
+                height={24}
+                style={{ objectFit: 'contain' }}
+              />
             </Avatar>
             <Paper
               elevation={0}
@@ -272,7 +358,7 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
                   theme.palette.mode === 'dark'
                     ? theme.palette.grey[800]
                     : theme.palette.background.paper,
-                borderRadius: 2,
+                borderRadius: '12px',
               }}
             >
               <CircularProgress size={20} />
@@ -290,7 +376,7 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
           display: 'flex',
           gap: 1,
           alignItems: 'flex-end',
-          borderRadius: 2,
+          borderRadius: '12px',
           mx: { xs: 1, sm: 2 },
           mb: { xs: 1, sm: 2 },
         }}
@@ -309,6 +395,7 @@ Please note: I'm designed exclusively to help with project-related questions. Wh
           sx={{
             '& .MuiOutlinedInput-root': {
               backgroundColor: theme.palette.background.paper,
+              borderRadius: '12px',
             },
           }}
         />

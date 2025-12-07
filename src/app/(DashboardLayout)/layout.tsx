@@ -3,11 +3,8 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import { styled, useTheme } from "@mui/material/styles";
 import React, { useState, useContext } from "react";
-import Header from "./layout/vertical/header/Header";
-import Sidebar from "./layout/vertical/sidebar/Sidebar";
 import Customizer from "./layout/shared/customizer/Customizer";
 import Navigation from "./layout/horizontal/navbar/Navigation";
-import HorizontalHeader from "./layout/horizontal/header/Header";
 import { CustomizerContext } from "@/app/context/customizerContext";
 import config from "@/app/context/config";
 
@@ -54,9 +51,6 @@ export default function RootLayout({
         {/* ------------------------------------------- */}
         {/* Sidebar */}
         {/* ------------------------------------------- */}
-        {activeLayout === 'horizontal' ? "" : <Sidebar />}
-
-        {activeLayout === 'horizontal' ? <HorizontalHeader /> : ""}
 
         {activeLayout === 'horizontal' ? <Navigation /> : ""}
         <PageWrapper
@@ -84,7 +78,6 @@ export default function RootLayout({
             {/* ------------------------------------------- */}
             {/* Header */}
             {/* ------------------------------------------- */}
-            {activeLayout === 'horizontal' ? " " : <Header />}
 
             {/* ------------------------------------------- */}
             {/* PageContent */}

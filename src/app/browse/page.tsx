@@ -11,6 +11,7 @@ import ChatView from '@/app/components/browse/ChatView';
 import { Project } from '@/app/types/project';
 import PageContainer from '@/app/components/container/PageContainer';
 import { IconMap, IconDashboard, IconMessageCircle } from '@tabler/icons-react';
+import Image from 'next/image';
 
 // Dynamically import the map component to avoid SSR hydration issues
 const InteractiveKenyaMap = dynamic(
@@ -241,14 +242,33 @@ export default function BrowsePage() {
               mb: 2,
               display: 'flex',
               justifyContent: 'center',
+              backgroundColor: '#000',
+              alignItems: 'center',
+              gap: 2,
             }}
           >
+            <Image
+              src="/images/logos/coatofarms.jpg"
+              alt="Coat of Arms"
+              width={32}
+              height={32}
+              style={{ objectFit: 'contain' }}
+            />
             <ToggleButtonGroup
               value={viewMode}
               exclusive
               onChange={handleViewChange}
               aria-label="view mode"
               size="small"
+              sx={{
+                '& .MuiToggleButton-root': {
+                  color: '#fff',
+                  '&.Mui-selected': {
+                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                    color: '#fff',
+                  },
+                },
+              }}
             >
               <ToggleButton value="map" aria-label="map view">
                 <Stack direction="row" spacing={1} alignItems="center">

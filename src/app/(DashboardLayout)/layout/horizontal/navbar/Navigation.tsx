@@ -5,7 +5,6 @@ import { Theme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import NavListing from './NavListing';
 import Logo from '../../shared/logo/Logo';
-import SidebarItems from '../../vertical/sidebar/SidebarItems';
 import { CustomizerContext } from '@/app/context/customizerContext';
 import { useContext } from 'react';
 import config from '@/app/context/config';
@@ -58,7 +57,6 @@ const Navigation = () => {
       {/* ------------------------------------------- */}
       {/* Sidebar For Mobile */}
       {/* ------------------------------------------- */}
-      <SidebarItems />
     </Drawer>
   );
 };

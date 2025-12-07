@@ -12,6 +12,7 @@ import {
   Tabs,
   Tab,
   Stack,
+  useTheme,
 } from '@mui/material';
 import PageContainer from '@/app/components/container/PageContainer';
 import { Project } from '@/app/types/project';
@@ -45,6 +46,7 @@ function TabPanel(props: TabPanelProps) {
 export default function ProjectDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const theme = useTheme();
   const projectId = params?.projectId as string;
   
   const [project, setProject] = useState<Project | null>(null);
@@ -134,7 +136,20 @@ export default function ProjectDetailPage() {
             value={activeTab}
             onChange={handleTabChange}
             aria-label="project detail tabs"
-            sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}
+            sx={{ 
+              borderBottom: 1, 
+              borderColor: 'divider', 
+              mb: 3,
+              '& .MuiTab-root': {
+                color: '#000',
+                '&.Mui-selected': {
+                  color: '#000',
+                },
+              },
+              '& .MuiTabs-indicator': {
+                backgroundColor: theme.palette.error.main,
+              },
+            }}
           >
             <Tab
               icon={<IconInfoCircle size={20} />}

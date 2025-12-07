@@ -178,7 +178,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
         formatter: (val: number) => formatCurrency(val),
       },
     },
-    colors: [theme.palette.primary.main],
+    colors: [theme.palette.info.main],
     grid: {
       borderColor: theme.palette.divider,
     },
@@ -186,12 +186,22 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
 
   const sectorChartOptions: ApexOptions = {
     chart: {
-      type: 'donut',
+      type: 'bar',
       height: 300,
+      toolbar: { show: false },
     },
-    labels: sectorData.labels,
-    legend: {
-      position: 'bottom',
+    plotOptions: {
+      bar: {
+        borderRadius: 4,
+        horizontal: false,
+        columnWidth: '60%',
+      },
+    },
+    dataLabels: {
+      enabled: true,
+    },
+    xaxis: {
+      categories: sectorData.labels,
     },
     colors: [
       theme.palette.primary.main,
@@ -201,9 +211,8 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
       theme.palette.error.main,
       theme.palette.info.main,
     ],
-    dataLabels: {
-      enabled: true,
-      formatter: (val: number) => `${val.toFixed(1)}%`,
+    grid: {
+      borderColor: theme.palette.divider,
     },
   };
 
@@ -261,7 +270,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
         },
       },
     },
-    colors: [theme.palette.primary.main],
+    colors: ['#000'],
     grid: {
       borderColor: theme.palette.divider,
     },
@@ -299,15 +308,16 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
               background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
               color: 'white',
               height: '100%',
+              minHeight: 'auto',
             }}
           >
-            <CardContent>
+            <CardContent sx={{ py: 2 }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between">
                 <Box>
-                  <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                  <Typography variant="subtitle2" sx={{ opacity: 0.9, fontSize: '0.875rem' }}>
                     Total Projects
                   </Typography>
-                  <Typography variant="h4" fontWeight={700}>
+                  <Typography variant="h5" fontWeight={700}>
                     {metrics.totalProjects}
                   </Typography>
                 </Box>
@@ -323,15 +333,16 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
               background: `linear-gradient(135deg, ${theme.palette.success.main} 0%, ${theme.palette.success.dark} 100%)`,
               color: 'white',
               height: '100%',
+              minHeight: 'auto',
             }}
           >
-            <CardContent>
+            <CardContent sx={{ py: 2 }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between">
                 <Box>
-                  <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                  <Typography variant="subtitle2" sx={{ opacity: 0.9, fontSize: '0.875rem' }}>
                     Total Allocated
                   </Typography>
-                  <Typography variant="h4" fontWeight={700}>
+                  <Typography variant="h5" fontWeight={700}>
                     {formatCurrency(metrics.totalAllocated)}
                   </Typography>
                 </Box>
@@ -347,15 +358,16 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
               background: `linear-gradient(135deg, ${theme.palette.info.main} 0%, ${theme.palette.info.dark} 100%)`,
               color: 'white',
               height: '100%',
+              minHeight: 'auto',
             }}
           >
-            <CardContent>
+            <CardContent sx={{ py: 2 }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between">
                 <Box>
-                  <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                  <Typography variant="subtitle2" sx={{ opacity: 0.9, fontSize: '0.875rem' }}>
                     Total Disbursed
                   </Typography>
-                  <Typography variant="h4" fontWeight={700}>
+                  <Typography variant="h5" fontWeight={700}>
                     {formatCurrency(metrics.totalDisbursed)}
                   </Typography>
                 </Box>
@@ -371,15 +383,16 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
               background: `linear-gradient(135deg, ${theme.palette.warning.main} 0%, ${theme.palette.warning.dark} 100%)`,
               color: 'white',
               height: '100%',
+              minHeight: 'auto',
             }}
           >
-            <CardContent>
+            <CardContent sx={{ py: 2 }}>
               <Stack direction="row" alignItems="center" justifyContent="space-between">
                 <Box>
-                  <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                  <Typography variant="subtitle2" sx={{ opacity: 0.9, fontSize: '0.875rem' }}>
                     Avg. Progress
                   </Typography>
-                  <Typography variant="h4" fontWeight={700}>
+                  <Typography variant="h5" fontWeight={700}>
                     {metrics.avgProgress.toFixed(1)}%
                   </Typography>
                 </Box>
@@ -436,22 +449,11 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
             </Typography>
           </Paper>
         </Grid>
-        <Grid size={{ xs: 6, sm: 4, md: 2.4 }}>
-          <Paper sx={{ p: 2, textAlign: 'center' }}>
-            <IconX size={32} color={theme.palette.grey[500]} />
-            <Typography variant="h6" fontWeight={600} mt={1}>
-              {metrics.notStartedCount}
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              Not Started
-            </Typography>
-          </Paper>
-        </Grid>
       </Grid>
 
       {/* Charts Row 1 */}
       <Grid container spacing={2} sx={{ mb: 2 }}>
-        <Grid size={{ xs: 12, lg: 8 }}>
+        <Grid size={{ xs: 12, lg: 6 }}>
           <Paper sx={{ p: 3, height: '100%' }}>
             <Typography variant="h6" fontWeight={600} mb={2}>
               Expenditure Over Time
@@ -466,7 +468,7 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
             )}
           </Paper>
         </Grid>
-        <Grid size={{ xs: 12, lg: 4 }}>
+        <Grid size={{ xs: 12, lg: 6 }}>
           <Paper sx={{ p: 3, height: '100%' }}>
             <Typography variant="h6" fontWeight={600} mb={2}>
               Projects by Sector
@@ -474,8 +476,8 @@ const DashboardView: React.FC<DashboardViewProps> = ({ projects }) => {
             {typeof window !== 'undefined' && (
               <Chart
                 options={sectorChartOptions}
-                series={sectorData.series}
-                type="donut"
+                series={[{ name: 'Projects', data: sectorData.series }]}
+                type="bar"
                 height={300}
               />
             )}

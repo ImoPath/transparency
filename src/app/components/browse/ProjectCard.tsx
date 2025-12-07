@@ -136,7 +136,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick }) => {
                   sx={{
                     width: `${project.progress.percentage_complete}%`,
                     height: '100%',
-                    backgroundColor: theme.palette.primary.main,
+                    backgroundColor: theme.palette.success.main,
                     transition: 'width 0.3s ease',
                   }}
                 />

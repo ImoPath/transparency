@@ -12,7 +12,8 @@ import {
   useTheme,
   Avatar,
 } from '@mui/material';
-import { IconSend, IconRobot, IconUser } from '@tabler/icons-react';
+import { IconSend, IconUser } from '@tabler/icons-react';
+import Image from 'next/image';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -150,12 +151,18 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, projectName }) => 
             {message.role === 'assistant' && (
               <Avatar
                 sx={{
-                  bgcolor: theme.palette.primary.main,
+                  bgcolor: '#000',
                   width: 32,
                   height: 32,
                 }}
               >
-                <IconRobot size={20} />
+                <Image
+                  src="/images/logos/coatofarms.jpg"
+                  alt="Coat of Arms"
+                  width={24}
+                  height={24}
+                  style={{ objectFit: 'contain' }}
+                />
               </Avatar>
             )}
             <Paper
@@ -173,7 +180,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, projectName }) => 
                   message.role === 'user'
                     ? 'white'
                     : theme.palette.text.primary,
-                borderRadius: 2,
+                borderRadius: '12px',
               }}
             >
               <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap' }}>
@@ -209,12 +216,18 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, projectName }) => 
           <Stack direction="row" spacing={2} alignItems="flex-start">
             <Avatar
               sx={{
-                bgcolor: theme.palette.primary.main,
+                bgcolor: '#000',
                 width: 32,
                 height: 32,
               }}
             >
-              <IconRobot size={20} />
+              <Image
+                src="/images/logos/coatofarms.jpg"
+                alt="Coat of Arms"
+                width={24}
+                height={24}
+                style={{ objectFit: 'contain' }}
+              />
             </Avatar>
             <Paper
               elevation={0}
@@ -224,7 +237,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, projectName }) => 
                   theme.palette.mode === 'dark'
                     ? theme.palette.grey[800]
                     : theme.palette.background.paper,
-                borderRadius: 2,
+                borderRadius: '12px',
               }}
             >
               <CircularProgress size={20} />
@@ -242,6 +255,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, projectName }) => 
           display: 'flex',
           gap: 1,
           alignItems: 'flex-end',
+          borderRadius: '12px',
         }}
       >
         <TextField
@@ -258,6 +272,7 @@ const ProjectChat: React.FC<ProjectChatProps> = ({ projectId, projectName }) => 
           sx={{
             '& .MuiOutlinedInput-root': {
               backgroundColor: theme.palette.background.paper,
+              borderRadius: '12px',
             },
           }}
         />

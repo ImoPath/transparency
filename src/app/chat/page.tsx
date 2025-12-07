@@ -129,9 +129,33 @@ export default function ChatPage() {
               Project Assistant
             </Typography>
           </Box>
-          <Typography variant="body2" color="text.secondary" sx={{ display: { xs: 'none', sm: 'block' } }}>
-            {projects.length} projects available
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+            <Link href="/browse" style={{ textDecoration: 'none' }}>
+              <Typography 
+                variant="body1" 
+                sx={{ 
+                  color: 'success.main', 
+                  fontWeight: 600,
+                  fontSize: '1rem',
+                  px: 1.5,
+                  py: 0.5,
+                  border: '1px solid',
+                  borderRadius: 1,
+                  '&:hover': { 
+                    backgroundColor: 'success.light',
+                    color: 'success.dark',
+                    textDecoration: 'none',
+                  },
+                  transition: 'all 0.2s ease-in-out',
+                }}
+              >
+                Browse Projects
+              </Typography>
+            </Link>
+            <Typography variant="body2" color="text.secondary" sx={{ display: { xs: 'none', sm: 'block' } }}>
+              {projects.length} projects available
+            </Typography>
+          </Box>
         </Box>
 
         {/* Chat Container - Takes full remaining height */}

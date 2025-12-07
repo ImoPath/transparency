@@ -85,6 +85,7 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
         p: 2,
         mb: 2,
         borderRadius: 2,
+        border: '1px solid #000',
         backgroundColor: theme.palette.mode === 'dark' ? theme.palette.grey[800] : theme.palette.background.paper,
       }}
     >
@@ -103,7 +104,16 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
             placeholder="Search projects..."
             value={searchTerm}
             onChange={handleSearchChange}
-            sx={{ minWidth: 250, flexGrow: 1 }}
+            sx={{ 
+              minWidth: 250, 
+              flexGrow: 1,
+              '& .MuiOutlinedInput-root': {
+                borderColor: '#000',
+                '& fieldset': {
+                  borderColor: '#000',
+                },
+              },
+            }}
           />
 
           <FormControl size="small" sx={{ minWidth: 180 }}>
@@ -112,6 +122,11 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
               value={selectedSector || ''}
               label="Sector"
               onChange={(e) => onSectorChange(e.target.value || null)}
+              sx={{
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: '#000',
+                },
+              }}
             >
               <MenuItem value="">
                 <em>All Sectors</em>
@@ -130,6 +145,11 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
               value={selectedStatus || ''}
               label="Status"
               onChange={(e) => onStatusChange((e.target.value || null) as any)}
+              sx={{
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: '#000',
+                },
+              }}
             >
               <MenuItem value="">
                 <em>All Statuses</em>
@@ -148,6 +168,11 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
               value={selectedCounty || ''}
               label="County"
               onChange={(e) => onCountyChange(e.target.value || null)}
+              sx={{
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: '#000',
+                },
+              }}
             >
               <MenuItem value="">
                 <em>All Counties</em>
@@ -166,6 +191,11 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
               value={selectedConstituency || ''}
               label="Constituency"
               onChange={(e) => onConstituencyChange(e.target.value || null)}
+              sx={{
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: '#000',
+                },
+              }}
             >
               <MenuItem value="">
                 <em>All Constituencies</em>
@@ -184,6 +214,11 @@ const FilterToolbar: React.FC<FilterToolbarProps> = ({
               value={selectedAgency || ''}
               label="Implementing Agency"
               onChange={(e) => onAgencyChange(e.target.value || null)}
+              sx={{
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: '#000',
+                },
+              }}
             >
               <MenuItem value="">
                 <em>All Agencies</em>

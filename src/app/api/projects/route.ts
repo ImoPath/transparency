@@ -42,7 +42,8 @@ export async function GET() {
         source_type,
         retrieved_from,
         verification_status,
-        last_synced
+        last_synced,
+        links
       FROM project_data_sources
       ORDER BY project_id, id
     `;
@@ -53,11 +54,28 @@ export async function GET() {
       if (!dataSourcesByProject.has(ds.project_id)) {
         dataSourcesByProject.set(ds.project_id, []);
       }
+      
+      // Parse links - could be JSON string, array, or null
+      let parsedLinks: string[] = [];
+      if (ds.links) {
+        if (typeof ds.links === 'string') {
+          try {
+            parsedLinks = JSON.parse(ds.links);
+          } catch {
+            // If not JSON, try splitting by comma
+            parsedLinks = ds.links.split(',').map((link: string) => link.trim()).filter(Boolean);
+          }
+        } else if (Array.isArray(ds.links)) {
+          parsedLinks = ds.links;
+        }
+      }
+      
       dataSourcesByProject.get(ds.project_id)!.push({
         type: ds.source_type,
         retrieved_from: ds.retrieved_from,
         verification_status: ds.verification_status,
         last_synced: ds.last_synced ? new Date(ds.last_synced).toISOString() : null,
+        links: parsedLinks.length > 0 ? parsedLinks : undefined,
       });
     }
 

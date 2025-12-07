@@ -94,7 +94,11 @@ ${projects ? JSON.stringify(projects.map((p: any) => ({
     const assistantMessage = completion.choices[0]?.message?.content || "I'm sorry, I couldn't generate a response.";
 
     // Detect projects mentioned in the response
-    const projectLinks: Array<{ projectId: string; projectName: string }> = [];
+    const projectLinks: Array<{ 
+      projectId: string; 
+      projectName: string; 
+      dataSources?: Array<{ type: string; retrieved_from: string; verification_status: string; last_synced: string; links?: string[] }> 
+    }> = [];
     
     if (projects && Array.isArray(projects)) {
       const responseLower = assistantMessage.toLowerCase();
@@ -122,6 +126,7 @@ ${projects ? JSON.stringify(projects.map((p: any) => ({
                   projectLinks.push({
                     projectId: project.project_id,
                     projectName: project.name,
+                    dataSources: project.data_sources || [],
                   });
                 }
               }
@@ -132,6 +137,7 @@ ${projects ? JSON.stringify(projects.map((p: any) => ({
                   projectLinks.push({
                     projectId: project.project_id,
                     projectName: project.name,
+                    dataSources: project.data_sources || [],
                   });
                 }
               }
@@ -161,6 +167,7 @@ ${projects ? JSON.stringify(projects.map((p: any) => ({
                 projectLinks.push({
                   projectId: bestMatch.project_id,
                   projectName: bestMatch.name,
+                  dataSources: bestMatch.data_sources || [],
                 });
               }
             }
@@ -184,6 +191,7 @@ ${projects ? JSON.stringify(projects.map((p: any) => ({
                 projectLinks.push({
                   projectId: bestMatch.project_id,
                   projectName: bestMatch.name,
+                  dataSources: bestMatch.data_sources || [],
                 });
               }
             }

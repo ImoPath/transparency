@@ -76,7 +76,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project }) => {
   return (
     <Box>
       {/* Header Section */}
-      <Paper elevation={0} sx={{ p: 3, mb: 3, backgroundColor: theme.palette.primary.main, color: 'white' }}>
+      <Paper elevation={0} sx={{ p: 3, mb: 3, backgroundColor: '#000', color: 'white' }}>
         <Stack direction="row" justifyContent="space-between" alignItems="flex-start" mb={2}>
           <Box>
             <Typography variant="h4" fontWeight={700} mb={1}>
@@ -128,6 +128,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project }) => {
                   <LinearProgress
                     variant="determinate"
                     value={project.progress.percentage_complete}
+                    color="success"
                     sx={{ height: 8, borderRadius: 1 }}
                   />
                 </Box>
@@ -182,7 +183,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project }) => {
                     <LinearProgress
                       variant="determinate"
                       value={budgetUtilization}
-                      color="primary"
+                      color="success"
                       sx={{ height: 8, borderRadius: 1 }}
                     />
                   </Box>
@@ -268,6 +269,25 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project }) => {
                         >
                           {source.retrieved_from}
                         </Link>
+                      )}
+                      {source.links && source.links.length > 0 && (
+                        <Stack spacing={0.5} sx={{ mb: 1 }}>
+                          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                            Additional Links:
+                          </Typography>
+                          {source.links.map((linkUrl, linkIdx) => (
+                            <Link
+                              key={linkIdx}
+                              href={linkUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              variant="body2"
+                              sx={{ display: 'block', fontSize: '0.875rem' }}
+                            >
+                              {linkUrl}
+                            </Link>
+                          ))}
+                        </Stack>
                       )}
                       {source.verification_status && (
                         <Stack direction="row" alignItems="center" gap={0.5} mt={1}>

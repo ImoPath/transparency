@@ -158,7 +158,7 @@ const FeedbackForm: React.FC<FeedbackFormProps> = ({ projectId, projectName }) =
         Submit Feedback
       </Typography>
       <Typography variant="body2" color="text.secondary" mb={3}>
-        Share your thoughts, concerns, or suggestions about "{projectName}". You can include images, videos, or documents to support your feedback.
+        Share your thoughts, concerns, or suggestions about {projectName}. You can include images, videos, or documents to support your feedback.
       </Typography>
 
       <form onSubmit={handleSubmit}>

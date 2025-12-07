@@ -39,6 +39,7 @@ export interface DataSource {
   type: string;
   retrieved_from: string;
   verification_status: string;
+  links?: string[];
   last_synced: string;
 }
 

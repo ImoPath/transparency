@@ -4,10 +4,10 @@ import { Project } from '@/app/types/project';
 
 export async function GET(
   request: Request,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
   try {
-    const { projectId } = params;
+    const { projectId } = await params;
 
     // Fetch project by project_id
     const projects = await sql`
@@ -60,7 +60,8 @@ export async function GET(
         source_type,
         retrieved_from,
         verification_status,
-        last_synced
+        last_synced,
+        links
       FROM project_data_sources
       WHERE project_id = ${projectId}
       ORDER BY id
@@ -105,12 +106,30 @@ export async function GET(
         complaints_received: p.complaints_received || 0,
         common_feedback: p.common_feedback || '',
       },
-      data_sources: dataSources.map((ds: any) => ({
-        type: ds.source_type,
-        retrieved_from: ds.retrieved_from,
-        verification_status: ds.verification_status,
-        last_synced: ds.last_synced ? new Date(ds.last_synced).toISOString() : '',
-      })),
+      data_sources: dataSources.map((ds: any) => {
+        // Parse links - could be JSON string, array, or null
+        let parsedLinks: string[] = [];
+        if (ds.links) {
+          if (typeof ds.links === 'string') {
+            try {
+              parsedLinks = JSON.parse(ds.links);
+            } catch {
+              // If not JSON, try splitting by comma
+              parsedLinks = ds.links.split(',').map((link: string) => link.trim()).filter(Boolean);
+            }
+          } else if (Array.isArray(ds.links)) {
+            parsedLinks = ds.links;
+          }
+        }
+        
+        return {
+          type: ds.source_type,
+          retrieved_from: ds.retrieved_from,
+          verification_status: ds.verification_status,
+          last_synced: ds.last_synced ? new Date(ds.last_synced).toISOString() : '',
+          links: parsedLinks.length > 0 ? parsedLinks : undefined,
+        };
+      }),
     };
 
     return NextResponse.json({
